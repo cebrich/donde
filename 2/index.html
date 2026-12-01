@@ -1075,7 +1075,35 @@
 
         // Descarga en segundo plano los 3 últimos sorteos de los juegos principales (para tenerlos ya en la copia local)
         let _lastTouch = 0, _prefetching = false;
-        ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, () => { _lastTouch = Date.now(); }, true));
+        ['pointerdown', 'pointermove', 'touchstart', 'touchmove', 'mousedown', 'wheel', 'keydown'].forEach(ev => document.addEventListener(ev, () => { _lastTouch = Date.now(); }, true));
+        _lastTouch = Date.now();
+        // el Buscador (iframe de administ) avisa de que lo están tocando, porque sus toques no llegan a esta página
+        window.addEventListener('message', e => { if (e.data && e.data.kioscoActividad) _lastTouch = Date.now(); });
+
+        // ===== VUELTA AUTOMÁTICA A «BOTES» tras 3 minutos sin tocar la pantalla (con candado para activarla/desactivarla) =====
+        const IDLE_MS = 3 * 60 * 1000;
+        let AUTO_BOTES = true;
+        try { AUTO_BOTES = localStorage.getItem('kiosco-auto-botes') !== 'off'; } catch (e) {}
+        setInterval(() => {
+            if (AUTO_BOTES && state.activeView !== 'botes' && Date.now() - _lastTouch >= IDLE_MS) { _lastTouch = Date.now(); selectMenu('botes'); }
+        }, 5000);
+        (function candadoAutoBotes() {
+            const b = document.createElement('div');
+            b.id = 'candado-botes';
+            b.setAttribute('style', 'position:fixed;left:8px;bottom:8px;z-index:60;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;background:rgba(255,255,255,.85);border:2px solid #0b56a8;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.55;user-select:none;-webkit-user-select:none;touch-action:manipulation;');
+            const t = document.createElement('div');
+            t.setAttribute('style', 'position:fixed;left:54px;bottom:12px;z-index:60;padding:6px 14px;border-radius:999px;background:#0b56a8;color:#fff;font:700 13px sans-serif;display:none;');
+            const pinta = () => { b.textContent = AUTO_BOTES ? '\uD83D\uDD12' : '\uD83D\uDD13'; b.title = AUTO_BOTES ? 'Vuelta automática a Botes: ACTIVADA (mantén pulsado para cambiar)' : 'Vuelta automática a Botes: DESACTIVADA (mantén pulsado para cambiar)'; };
+            let timer = null;
+            const down = () => { clearTimeout(timer); timer = setTimeout(() => {
+                AUTO_BOTES = !AUTO_BOTES; try { localStorage.setItem('kiosco-auto-botes', AUTO_BOTES ? 'on' : 'off'); } catch (e) {}
+                pinta(); _lastTouch = Date.now(); t.textContent = AUTO_BOTES ? 'Vuelta a Botes a los 3 min: ACTIVADA' : 'Vuelta a Botes: DESACTIVADA';
+                t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2500); timer = null;
+            }, 1200); };
+            const up = () => { clearTimeout(timer); };
+            b.addEventListener('pointerdown', down); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, up));
+            pinta(); document.body.appendChild(b); document.body.appendChild(t);
+        })();
         const PRECARGA = ['bonoloto', 'primitiva', 'euromillones', 'el_gordo', 'loteria_nacional'], PRECARGA_N = 3;
         async function prefetchDraws() {
             if (_prefetching || !CONTENT_BASE) return; _prefetching = true;
