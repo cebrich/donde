@@ -165,13 +165,16 @@ aside .mt-2 { margin-top: 0 !important; }
 .selae-btn {
     border-radius: 14px !important; border-width: 0 !important; position: relative;
     background: linear-gradient(180deg, #ffffff, #e9eefb) !important;
-    box-shadow: 0 0 0 2px #0a1222, 0 0 0 3.5px color-mix(in srgb, var(--c) 85%, #fff 0%), 0 0 14px color-mix(in srgb, var(--c) 45%, transparent) !important;
+    box-shadow: 0 0 0 2px #0a1222, 0 0 0 3.5px var(--c), 0 0 12px var(--c) !important;
+    box-shadow: 0 0 0 2px #0a1222, 0 0 0 3.5px var(--c), 0 0 14px color-mix(in srgb, var(--c) 45%, transparent) !important;
 }
 .selae-btn::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--c); opacity: .9; }
 .selae-btn > div.w-6, .selae-btn > div.w-5 { background: transparent !important; }
 .selae-btn span { font-weight: 700 !important; letter-spacing: .06em !important; }
 .selae-btn.active {
     background: linear-gradient(180deg, #fff, #fff) !important; transform: scale(1.06) !important;
+    background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--c) 30%, #ffffff) 100%) !important;   /* blanco teñido con el color del botón */
+    box-shadow: 0 0 0 2px #0a1222, 0 0 0 4px var(--c), 0 0 26px var(--c) !important;
     box-shadow: 0 0 0 2px #0a1222, 0 0 0 4px var(--c), 0 0 26px var(--c), 0 0 60px color-mix(in srgb, var(--c) 55%, transparent) !important;
 }
 aside .grid { gap: clamp(12px, 1.9vh, 22px) clamp(10px, 1vw, 18px) !important; }
@@ -196,6 +199,8 @@ main#main-content { background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba
 [class*="h-1"][class*="rounded-full"] { background: rgba(255,255,255,.12) !important; }
 /* Buscador por terminal: "Datos a fecha…" sobre fondo oscuro, en tono claro */
 #tb-upd { color: #dbe7ff !important; text-shadow: 0 0 8px rgba(120,170,255,.45); }
+/* Euromillones: el azul de las letras de su logo (un punto más claro para que el neón se vea sobre fondo oscuro) */
+#btn-euromillones { --c: #2018c4 !important; }
 
 </style>
 </head>
