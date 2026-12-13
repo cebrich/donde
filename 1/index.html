@@ -30,8 +30,10 @@
         .selae-btn {
             --c: #0b56a8;
             border-radius: 20px 6px 20px 6px;
-            background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--c) 5%, #ffffff) 100%);
-            box-shadow: 0 6px 14px color-mix(in srgb, var(--c) 18%, transparent), 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 1px 0 #fff;
+            background: linear-gradient(180deg, #ffffff 0%, #f6f9fd 100%);
+            box-shadow: 0 6px 14px rgba(11, 86, 168, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 1px 0 #fff;
+            background: linear-gradient(180deg, #ffffff 0%, var(--w5, #f6f9fd) 100%);
+            box-shadow: 0 6px 14px var(--a18, rgba(11, 86, 168, 0.16)), 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 1px 0 #fff;
             transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
             border-width: 2.5px;
             border-style: solid;
@@ -43,15 +45,24 @@
             padding: clamp(5px, .75vh, 9px);
             margin-bottom: 3px !important;
             border-radius: 50%;
-            background: color-mix(in srgb, var(--c) 11%, #ffffff);
+            background: #eef3fa;
+            background: var(--w11, #eef3fa);
         }
         .selae-btn span { font-size: clamp(9.5px, 1.3vh, 14px) !important; letter-spacing: .02em; }
         .selae-btn span span { font-size: .78em !important; }
         .selae-btn:active { transform: scale(0.95); }
         .selae-btn.active {
-            background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, #ffffff) 0%, color-mix(in srgb, var(--c) 22%, #ffffff) 100%);
-            box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent), 0 8px 18px color-mix(in srgb, var(--c) 30%, transparent);
+            background: linear-gradient(180deg, #f1f6fc 0%, #dce8f6 100%);
+            box-shadow: 0 0 0 4px rgba(11, 86, 168, 0.25), 0 8px 18px rgba(11, 86, 168, 0.25);
+            background: linear-gradient(180deg, var(--w10, #f1f6fc) 0%, var(--w22, #dce8f6) 100%);
+            box-shadow: 0 0 0 4px var(--a28, rgba(11, 86, 168, 0.25)), 0 8px 18px var(--a30, rgba(11, 86, 168, 0.25));
             transform: scale(1.04);
+        }
+        /* color-mix() solo en navegadores que lo entienden: con var() dentro, un navegador antiguo lo acepta y luego deja el botón sin fondo ni sombra */
+        @supports (background: color-mix(in srgb, red 50%, white)) {
+            .selae-btn { background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--c) 5%, #ffffff) 100%); box-shadow: 0 6px 14px color-mix(in srgb, var(--c) 18%, transparent), 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 1px 0 #fff; }
+            .selae-btn > div.w-6, .selae-btn > div.w-5 { background: color-mix(in srgb, var(--c) 11%, #ffffff); }
+            .selae-btn.active { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, #ffffff) 0%, color-mix(in srgb, var(--c) 22%, #ffffff) 100%); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent), 0 8px 18px color-mix(in srgb, var(--c) 30%, transparent); }
         }
         .selae-btn.has-logo { padding: clamp(6px, .9vh, 12px) clamp(6px, .6vw, 12px) !important; }
         .selae-btn img.logo { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; pointer-events: none; }
@@ -139,6 +150,13 @@
         .qp-box { display: inline-block; width: clamp(24px,3.5vh,38px); height: clamp(24px,3.5vh,38px); line-height: clamp(20px,3.1vh,34px); text-align: center; margin-left: clamp(6px,.8vw,14px); border: 2px solid #e57373; border-radius: 9px; color: #c62828; font-weight: 900; font-size: clamp(12px,1.8vh,21px); background: #fff; box-sizing: border-box; }
         .qp-pl { font-size: clamp(11px,1.8vh,20px); font-weight: 900; color: #c62828; letter-spacing: .08em; margin-right: 6px; }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style id="tipo-buscadores">
+/* Buscador y Buscador Terminal: rótulo muy grueso y del tamaño de las letras de Bonoloto y La Primitiva */
+#btn-buscador span, #btn-buscador_terminal span { font-family: 'Nunito', 'Arial Black', 'Montserrat', Arial, sans-serif !important; font-weight: 900 !important; letter-spacing: .01em !important; font-size: 14px !important; line-height: 1.02 !important; white-space: nowrap; -webkit-text-stroke: .7px currentColor; }
+#btn-buscador_terminal span { font-size: 12.5px !important; }
+</style>
+
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style id="tema-oscuro">
 /* ===== TEMA «NOCHE DE ESTADIO»: mismo contenido, aspecto totalmente distinto ===== */
@@ -166,16 +184,21 @@ aside .mt-2 { margin-top: 0 !important; }
     border-radius: 14px !important; border-width: 0 !important; position: relative;
     background: linear-gradient(180deg, #ffffff, #e9eefb) !important;
     box-shadow: 0 0 0 2px #0a1222, 0 0 0 3.5px var(--c), 0 0 12px var(--c) !important;
-    box-shadow: 0 0 0 2px #0a1222, 0 0 0 3.5px var(--c), 0 0 14px color-mix(in srgb, var(--c) 45%, transparent) !important;
 }
 .selae-btn::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--c); opacity: .9; }
 .selae-btn > div.w-6, .selae-btn > div.w-5 { background: transparent !important; }
 .selae-btn span { font-weight: 700 !important; letter-spacing: .06em !important; }
 .selae-btn.active {
     background: linear-gradient(180deg, #fff, #fff) !important; transform: scale(1.06) !important;
-    background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--c) 30%, #ffffff) 100%) !important;   /* blanco teñido con el color del botón */
+    background: linear-gradient(180deg, #ffffff 0%, var(--w30, #ffffff) 100%) !important;
     box-shadow: 0 0 0 2px #0a1222, 0 0 0 4px var(--c), 0 0 26px var(--c) !important;
-    box-shadow: 0 0 0 2px #0a1222, 0 0 0 4px var(--c), 0 0 26px var(--c), 0 0 60px color-mix(in srgb, var(--c) 55%, transparent) !important;
+}
+@supports (background: color-mix(in srgb, red 50%, white)) {
+    .selae-btn { box-shadow: 0 0 0 2px #0a1222, 0 0 0 3.5px var(--c), 0 0 14px color-mix(in srgb, var(--c) 45%, transparent) !important; }
+    .selae-btn.active {
+        background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--c) 30%, #ffffff) 100%) !important;   /* blanco teñido con el color del botón */
+        box-shadow: 0 0 0 2px #0a1222, 0 0 0 4px var(--c), 0 0 26px var(--c), 0 0 60px color-mix(in srgb, var(--c) 55%, transparent) !important;
+    }
 }
 aside .grid { gap: clamp(12px, 1.9vh, 22px) clamp(10px, 1vw, 18px) !important; }
 
@@ -310,7 +333,7 @@ main#main-content { background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba
             </button>
 
             <!-- FILA INFERIOR: Buscador + Buscador Terminal -->
-            <button onclick="selectMenu('buscador')" id="btn-buscador" class="selae-btn border-[#0055a5] h-[62px] lg:h-[68px] flex flex-col items-center justify-center p-">
+            <button onclick="selectMenu('buscador')" id="btn-buscador" class="selae-btn border-[#0055a5] h-[62px] lg:h-[68px] flex flex-col items-center justify-center p-1">
                 <div class="w-5 h-5 mb-1 text-[#0055a5]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
                 </div>
@@ -2319,7 +2342,16 @@ main#main-content { background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba
         function syncBtnColors() {
             document.querySelectorAll('.selae-btn').forEach(b => {
                 const c = getComputedStyle(b).borderTopColor;
-                if (c) b.style.setProperty('--c', c);
+                if (!c) return;
+                b.style.setProperty('--c', c);
+                // navegadores sin color-mix(): mezclas con blanco y transparencias calculadas aquí
+                const m = c.match(/\d+(\.\d+)?/g);
+                if (m && m.length >= 3) {
+                    const r = +m[0], g = +m[1], bl = +m[2];
+                    const w = p => 'rgb(' + Math.round(255 - (255 - r) * p) + ',' + Math.round(255 - (255 - g) * p) + ',' + Math.round(255 - (255 - bl) * p) + ')';
+                    const a = p => 'rgba(' + r + ',' + g + ',' + bl + ',' + p + ')';
+                    [['--w5', w(.05)], ['--w10', w(.10)], ['--w11', w(.11)], ['--w22', w(.22)], ['--w30', w(.30)], ['--a18', a(.18)], ['--a28', a(.28)], ['--a30', a(.30)]].forEach(kv => b.style.setProperty(kv[0], kv[1]));
+                }
             });
         }
         window.addEventListener('load', () => { syncBtnColors(); setTimeout(syncBtnColors, 400); setTimeout(syncBtnColors, 1500); });
