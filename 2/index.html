@@ -2114,8 +2114,11 @@
                     const j = await r.json(); if (!Array.isArray(j) || !j.length) throw new Error('vacía');
                     TB.draws = j.filter(d => d.disponible !== false);
                 } catch (e) { TB.draws = TB_FALLBACK; }
-                const nav = TB.draws.findIndex(d => /navidad/i.test(d.nombre + d.archivo));   // como en el proyecto: Navidad por defecto
-                TB.idx = nav >= 0 ? nav : 0;
+                // sorteo preseleccionado: Navidad del 15 de julio al 22 de diciembre, El Niño del 23 de diciembre al 7 de enero; el resto del año, el primero de la lista
+                const h = new Date(), md = (h.getMonth() + 1) * 100 + h.getDate();
+                const re = md >= 1223 || md <= 107 ? /ni[ñn]o/i : (md >= 715 ? /navidad/i : null);
+                const pre = re ? TB.draws.findIndex(d => re.test(d.nombre + d.archivo)) : -1;
+                TB.idx = pre >= 0 ? pre : 0;
             }
             tbPaint(); tbLoad();
         }
